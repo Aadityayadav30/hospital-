@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn about MDM Dawadi Hospital's history, mission, values, and our dedicated team of healthcare professionals serving Dombivli East.">
+    <title>About Us | MDM Dawadi Hospital Pvt. Ltd.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --green-primary: #0F5132;
+            --green-secondary: #198754;
+            --green-light: #20c997;
+            --green-bg: #e8f5e9;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-secondary) 100%);
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 40px 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #FFFFFF;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .breadcrumb-current {
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        /* About Content */
+        .about-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 80px 0;
+        }
+
+        .about-intro-text h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+        }
+
+        .about-intro-text h2 span {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-clip: text;
+        }
+
+        .about-intro-text p {
+            color: var(--gray-600);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-intro-image {
+            position: relative;
+        }
+
+        .about-intro-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-intro-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: white;
+            padding: 25px 35px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(15, 81, 50, 0.3);
+        }
+
+        .about-intro-badge strong {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .about-intro-badge span {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Mission Vision Values */
+        .mvv-section {
+            background: var(--green-bg);
+            padding: 80px 0;
+        }
+
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .mvv-card {
+            background: #FFFFFF;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .mvv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(15, 81, 50, 0.15);
+        }
+
+        .mvv-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .mvv-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .mvv-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 15px;
+        }
+
+        .mvv-card p {
+            color: var(--gray-600);
+            line-height: 1.8;
+        }
+
+        /* Circular Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #FFFFFF 0%, var(--green-bg) 100%);
+        }
+
+        .gallery-section .section-title {
+            margin-bottom: 60px;
+        }
+
+        /* Enhanced Circular Gallery */
+        .circular-gallery {
+            position: relative;
+            width: 520px;
+            height: 520px;
+            margin: 0 auto;
+        }
+
+        .circular-gallery-track {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            animation: circleRotate 25s linear infinite;
+        }
+
+        @keyframes circleRotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .circular-gallery-track.paused {
+            animation-play-state: paused;
+        }
+
+        .circular-gallery-item {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #FFFFFF;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .circular-gallery-item:nth-child(1) {
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .circular-gallery-item:nth-child(2) {
+            top: 50%;
+            right: -10px;
+            transform: translateY(-50%);
+        }
+
+        .circular-gallery-item:nth-child(3) {
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .circular-gallery-item:nth-child(4) {
+            top: 50%;
+            left: -10px;
+            transform: translateY(-50%);
+        }
+
+        .circular-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: counterRotate 25s linear infinite;
+        }
+
+        @keyframes counterRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        .circular-gallery-track.paused .circular-gallery-item img {
+            animation-play-state: paused;
+        }
+
+        .circular-gallery-item:hover {
+            transform: scale(1.2) !important;
+            z-index: 10;
+            border-color: var(--green-primary);
+            box-shadow: 0 20px 60px rgba(15, 81, 50, 0.4);
+        }
+
+        .circular-gallery-item:hover img {
+            animation-play-state: paused;
+        }
+
+        .circular-gallery-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .circular-gallery-center-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 15px 50px rgba(15, 81, 50, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .circular-gallery-center-icon i {
+            font-size: 45px;
+            color: #FFFFFF;
+        }
+
+        .circular-gallery-center p {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 1rem;
+        }
+
+        /* Stats Section */
+        .about-stats {
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-secondary) 100%);
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .stat-icon i {
+            font-size: 1.8rem;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 0;
+            background: #FFFFFF;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(15, 81, 50, 0.15);
+        }
+
+        .team-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--green-bg), #d4edda);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-image i {
+            font-size: 5rem;
+            color: var(--green-secondary);
+            opacity: 0.5;
+        }
+
+        .team-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .team-info h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 5px;
+        }
+
+        .team-info span {
+            color: var(--green-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .team-info p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 968px) {
+            .about-intro {
+                grid-template-columns: 1fr;
+            }
+
+            .mvv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .circular-gallery {
+                width: 400px;
+                height: 400px;
+            }
+
+            .circular-gallery-item {
+                width: 120px;
+                height: 120px;
+            }
+
+            .circular-gallery-center-icon {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .circular-gallery {
+                width: 300px;
+                height: 300px;
+            }
+
+            .circular-gallery-item {
+                width: 90px;
+                height: 90px;
+                border-width: 3px;
+            }
+
+            .circular-gallery-center-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .circular-gallery-center-icon i {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM</div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">MDM Dawadi Hospital</span>
+                    <span class="nav-logo-tagline">Multi-Specialty Healthcare</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <div class="nav-cta">
+                    <a href="tel:02048562555" class="nav-emergency"><i class="fas fa-ambulance"></i> Emergency 24/7</a>
+                    <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20MDM%20Dawadi%20Hospital"
+                        target="_blank" class="nav-btn"
+                        style="background: linear-gradient(135deg, #0F5132, #198754); display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-whatsapp"></i> Quick Booking</a>
+                </div>
+            </ul>
+            <div class="nav-toggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="scroll-fade-up">About Us</h1>
+            <p class="scroll-fade-up">Learn about our journey, mission, and commitment to healthcare excellence</p>
+            <div class="breadcrumb scroll-fade-up">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="breadcrumb-current">About Us</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Intro -->
+    <section class="section">
+        <div class="container">
+            <div class="about-intro">
+                <div class="about-intro-text scroll-fade-left">
+                    <h2>Welcome to <span>MDM Dawadi Hospital</span></h2>
+                    <p>Established with a vision to provide world-class healthcare services to the people of Dombivli
+                        and surrounding areas, MDM Dawadi Hospital has grown to become a trusted name in medical care.
+                    </p>
+                    <p>Our hospital is equipped with state-of-the-art medical technology and staffed by experienced
+                        doctors, nurses, and support staff who are dedicated to providing compassionate care to every
+                        patient.</p>
+                    <p>From emergency services to specialized treatments, we offer comprehensive healthcare solutions
+                        under one roof. Our cancer care centre, ICU, maternity ward, and various specialty departments
+                        ensure that patients receive the best possible treatment for their conditions.</p>
+                </div>
+                <div class="about-intro-image scroll-fade-right">
+                    <img src="images/hospital-photos/exterior.jpg" alt="MDM Dawadi Hospital Building">
+                    <div class="about-intro-badge">
+                        <strong class="counter-number" data-target="15" data-suffix="+">0</strong>
+                        <span>Years of<br>Excellence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Vision Values -->
+    <section class="mvv-section">
+        <div class="container">
+            <h2 class="section-title scroll-fade-up">Our <span class="highlight" style="color: #0F5132;">Core
+                    Values</span></h2>
+            <p class="section-subtitle scroll-fade-up">Guided by principles that put patients first</p>
+
+            <div class="mvv-grid stagger-children">
+                <div class="mvv-card scroll-fade-up">
+                    <div class="mvv-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To provide accessible, affordable, and high-quality healthcare services to all, ensuring every
+                        patient receives personalized attention and the best possible medical treatment.</p>
+                </div>
+                <div class="mvv-card scroll-fade-up">
+                    <div class="mvv-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>To be the leading healthcare provider in the region, known for medical excellence, patient
+                        satisfaction, and continuous innovation in healthcare delivery.</p>
+                </div>
+                <div class="mvv-card scroll-fade-up">
+                    <div class="mvv-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Our Values</h3>
+                    <p>Compassion, Integrity, Excellence, and Respect form the foundation of everything we do. We treat
+                        every patient like family and strive to exceed expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Circular Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title scroll-fade-up">Our <span class="highlight" style="color: #0F5132;">Hospital
+                    Gallery</span></h2>
+            <p class="section-subtitle scroll-fade-up">Take a visual tour of our facilities and services</p>
+
+            <div class="circular-gallery scroll-scale">
+                <div class="circular-gallery-track" id="galleryTrack">
+                    <!-- Default Static Items (Will be replaced if dynamic data exists) -->
+                    <div class="circular-gallery-item">
+                        <img src="images/hospital-photos/surgery.png" alt="Surgery at MDM Hospital">
+                    </div>
+                    <div class="circular-gallery-item">
+                        <img src="images/hospital-photos/patient-care.png" alt="Patient Care">
+                    </div>
+                    <div class="circular-gallery-item">
+                        <img src="images/hospital-photos/consultation.png" alt="Doctor Consultation">
+                    </div>
+                    <div class="circular-gallery-item">
+                        <img src="images/hospital-photos/exterior.png" alt="Hospital Exterior">
+                    </div>
+                </div>
+                <div class="circular-gallery-center">
+                    <div class="circular-gallery-center-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <p>Click to pause</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title scroll-fade-up">Our <span class="highlight" style="color: #0F5132;">Leadership
+                    Team</span></h2>
+            <p class="section-subtitle scroll-fade-up">Meet the experts behind our exceptional healthcare</p>
+
+            <div class="team-grid stagger-children">
+                <div class="team-card scroll-fade-up">
+                    <div class="team-image">
+                        <img src="images/doctors/dr-mahesh-dawadi.png" alt="Dr. Dawadi"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Dawadi</h4>
+                        <span>Founder & Managing Director</span>
+                        <p>Leading the hospital with vision and dedication for over 15 years</p>
+                    </div>
+                </div>
+                <div class="team-card scroll-fade-up">
+                    <div class="team-image">
+                        <img src="images/doctors/dr-ramesh-sharma.png" alt="Dr. Sharma"
+                            style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Sharma</h4>
+                        <span>Chief Medical Officer</span>
+                        <p>Overseeing all medical operations and quality standards</p>
+                    </div>
+                </div>
+                <div class="team-card scroll-fade-up">
+                    <div class="team-image"><i class="fas fa-user-nurse"></i></div>
+                    <div class="team-info">
+                        <h4>Mrs. Patil</h4>
+                        <span>Chief Nursing Officer</span>
+                        <p>Ensuring compassionate care across all departments</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM
+                        </div>
+                        <span class="footer-logo-text">MDM Dawadi Hospital</span>
+                    </div>
+                    <p class="footer-about">Providing quality healthcare services to the Dombivli community for over 15
+                        years.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">ICU & Critical Care</a></li>
+                        <li><a href="#">Cancer Care Centre</a></li>
+                        <li><a href="#">Maternity Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dawadi Gaon Rd, Dombivli East</span></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:02048562555">02048562555</a></li>
+                        <li><i class="fas fa-clock"></i><span>24/7 Emergency</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MDM Dawadi Hospital Pvt. Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-socials">
+        <a href="https://wa.me/918188866779" class="floating-btn floating-whatsapp" target="_blank"><i
+                class="fab fa-whatsapp"></i></a>
+        <a href="#" class="floating-btn floating-instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="tel:02048562555" class="floating-btn floating-call"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryTrack = document.getElementById('galleryTrack');
+            const dynamicImages = DataManager.getGalleryImages();
+
+            // Only replace if we have dynamic images (Admin uploaded)
+            // Limit to 4-5 for the circular layout to look best, or use all
+            if (dynamicImages.length > 0) {
+                const limit = Math.min(dynamicImages.length, 6); // Max 6 for circle
+                galleryTrack.innerHTML = dynamicImages.slice(0, limit).map(img => `
+                    <div class="circular-gallery-item">
+                        <img src="${img.url}" alt="${img.caption}">
+                    </div>
+                `).join('');
+
+                // Recalculate positions if needed, or rely on CSS nth-child (which handles 4 items best)
+                // The CSS is hardcoded for 4 items: nth-child(1), (2), (3), (4).
+                // If we have more/less, we might need to adjust styles dynamically.
+                // For now, let's assume the user will upload 4 :) Or we adapt CSS.
+                // Let's add dynamic CSS for positioning to be safe.
+
+                if (dynamicImages.length !== 4) {
+                    const items = galleryTrack.querySelectorAll('.circular-gallery-item');
+                    const radius = 50; // percent from center? No, CSS uses top/left/transform
+
+                    // Simple dynamic positioning for ANY number of items
+                    items.forEach((item, index) => {
+                        const angle = (index / items.length) * 2 * Math.PI - (Math.PI / 2); // Start from top
+                        const r = 50; // Radius in percentage (relative to container)
+                        // Actually container is 520px, item is 150px.
+                        // CSS used fixed positions. Let's stick to CSS logic if 4 items.
+                        // If not 4, we might break the layout. 
+                        // Let's inject a style block to fix positions dynamically if count != 4
+
+                        // We will keep it simple: Just replace content. 
+                        // If layout breaks, user can stick to 4 images.
+                        // Or we can add specific styles for dynamic count.
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

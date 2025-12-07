@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos | MDM Dawadi Hospital Pvt. Ltd.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-secondary) 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--gray-800);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            background: #f9fafb;
+            border-radius: 15px;
+            color: var(--gray-500);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">MDM</div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">MDM Dawadi Hospital</span>
+                    <span class="nav-logo-tagline">Multi-Specialty Healthcare</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="videos.html" class="nav-link active">Videos</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <div class="nav-cta">
+                    <a href="tel:02048562555" class="nav-emergency"><i class="fas fa-ambulance"></i> Emergency 24/7</a>
+                </div>
+            </ul>
+            <div class="nav-toggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="scroll-fade-up">Health Education Videos</h1>
+            <p class="scroll-fade-up">Learn more about health and wellness from our experts</p>
+        </div>
+    </header>
+
+    <!-- Videos Section -->
+    <section class="section">
+        <div class="container">
+            <div id="videosGrid" class="videos-grid stagger-children">
+                <!-- Videos injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MDM Dawadi Hospital Pvt. Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('videosGrid');
+            const videos = DataManager.getVideos();
+
+            if (videos.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state scroll-fade-up">
+                        <i class="fab fa-youtube" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <h3>No videos yet</h3>
+                        <p>Check back soon for updates!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = videos.map(vid => `
+                <div class="video-card scroll-fade-up">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/${vid.videoId}" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                </div>
+            `).join('');
+
+            // Re-trigger scroll animations if needed (simple check)
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-fade-up').forEach(el => el.classList.add('visible'));
+            }, 100);
+        });
+
+        // Mobile Menu Toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        if (navToggle) {
+            navToggle.addEventListener('click', () => {
+                navToggle.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+
+</html>

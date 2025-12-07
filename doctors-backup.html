@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Meet our team of experienced doctors and specialists at MDM Dawadi Hospital. Expert healthcare professionals dedicated to your well-being.">
+    <title>Our Doctors | MDM Dawadi Hospital Pvt. Ltd.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --green-primary: #0F5132;
+            --green-secondary: #198754;
+            --green-light: #20c997;
+            --green-bg: #e8f5e9;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 40px 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #FFFFFF;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .breadcrumb-current {
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        /* Department Filter */
+        .doctors-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: #FFFFFF;
+            border: 2px solid var(--green-bg);
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            border-color: var(--green-primary);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(15, 81, 50, 0.25);
+        }
+
+        /* Doctors Section */
+        .doctors-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #FFFFFF, var(--green-bg));
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        /* Doctor Card */
+        .doctor-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(15, 81, 50, 0.2);
+        }
+
+        .doctor-image {
+            height: 280px;
+            background: linear-gradient(135deg, var(--green-bg), #d4edda);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doctor-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 50%, rgba(15, 81, 50, 0.1) 100%);
+        }
+
+        .doctor-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 15px 40px rgba(15, 81, 50, 0.3);
+            transition: transform 0.4s ease;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .doctor-card:hover .doctor-avatar {
+            transform: scale(1.08);
+        }
+
+        .doctor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doctor-avatar i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .doctor-specialty-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(15, 81, 50, 0.3);
+        }
+
+        .doctor-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .doctor-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .doctor-specialty {
+            color: var(--green-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .doctor-qualifications {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .doctor-experience {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--green-bg);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: var(--green-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .doctor-experience i {
+            color: var(--green-secondary);
+        }
+
+        .doctor-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .doctor-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .doctor-btn-primary {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+        }
+
+        .doctor-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(15, 81, 50, 0.3);
+        }
+
+        .doctor-btn-secondary {
+            background: var(--green-bg);
+            color: var(--green-primary);
+        }
+
+        .doctor-btn-secondary:hover {
+            background: var(--green-primary);
+            color: #FFFFFF;
+        }
+
+        /* CTA Section */
+        .doctors-cta {
+            background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-secondary) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: #FFFFFF;
+        }
+
+        .doctors-cta h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .doctors-cta p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .doctors-cta .cta-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .doctor-actions {
+                flex-direction: column;
+            }
+
+            .doctors-cta h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM</div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">MDM Dawadi Hospital</span>
+                    <span class="nav-logo-tagline">Multi-Specialty Healthcare</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li><a href="doctors.html" class="nav-link active">Doctors</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <div class="nav-cta">
+                    <a href="tel:02048562555" class="nav-emergency"><i class="fas fa-ambulance"></i> Emergency 24/7</a>
+                    <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20MDM%20Dawadi%20Hospital"
+                        target="_blank" class="nav-btn"
+                        style="background: linear-gradient(135deg, #0F5132, #198754); display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-whatsapp"></i> Quick Booking</a>
+                </div>
+            </ul>
+            <div class="nav-toggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="scroll-fade-up">Our Doctors</h1>
+            <p class="scroll-fade-up">Meet our team of experienced healthcare professionals</p>
+            <div class="breadcrumb scroll-fade-up">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="breadcrumb-current">Our Doctors</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="doctors-filter scroll-fade-up">
+                <button class="filter-btn active" data-filter="all">All Doctors</button>
+                <button class="filter-btn" data-filter="surgery">Surgery</button>
+                <button class="filter-btn" data-filter="cardiology">Cardiology</button>
+                <button class="filter-btn" data-filter="orthopedics">Orthopedics</button>
+                <button class="filter-btn" data-filter="gynecology">Gynecology</button>
+                <button class="filter-btn" data-filter="ent">ENT</button>
+            </div>
+
+            <!-- Doctors Grid -->
+            <div class="doctors-grid stagger-children">
+                <!-- Dr. Mahesh Dawadi -->
+                <div class="doctor-card scroll-fade-up" data-department="surgery">
+                    <div class="doctor-image">
+                        <div class="doctor-avatar">
+                            <img src="images/doctors/dr-mahesh-dawadi.png" alt="Dr. Mahesh Dawadi">
+                        </div>
+                        <span class="doctor-specialty-badge">Founder</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Mahesh Dawadi</h3>
+                        <p class="doctor-specialty">MS General Surgery</p>
+                        <p class="doctor-qualifications">MBBS, MS (General Surgery)<br>Fellowship in Laparoscopic
+                            Surgery</p>
+                        <div class="doctor-experience">
+                            <i class="fas fa-award"></i>
+                            <span>20+ Years Experience</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="#" class="doctor-btn doctor-btn-primary open-booking-modal">
+                                <i class="fas fa-calendar-check"></i> Book Appointment
+                            </a>
+                            <a href="tel:02048562555" class="doctor-btn doctor-btn-secondary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Ramesh Sharma -->
+                <div class="doctor-card scroll-fade-up" data-department="cardiology">
+                    <div class="doctor-image">
+                        <div class="doctor-avatar">
+                            <img src="images/doctors/dr-ramesh-sharma.png" alt="Dr. Ramesh Sharma">
+                        </div>
+                        <span class="doctor-specialty-badge">Cardiology</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Ramesh Sharma</h3>
+                        <p class="doctor-specialty">DM Cardiology</p>
+                        <p class="doctor-qualifications">MBBS, MD (Medicine), DM (Cardiology)<br>Expert in
+                            Interventional Cardiology</p>
+                        <div class="doctor-experience">
+                            <i class="fas fa-award"></i>
+                            <span>15+ Years Experience</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="#" class="doctor-btn doctor-btn-primary open-booking-modal">
+                                <i class="fas fa-calendar-check"></i> Book Appointment
+                            </a>
+                            <a href="tel:02048562555" class="doctor-btn doctor-btn-secondary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Priya Patil -->
+                <div class="doctor-card scroll-fade-up" data-department="gynecology">
+                    <div class="doctor-image">
+                        <div class="doctor-avatar">
+                            <img src="images/doctors/dr-priya-patil.png" alt="Dr. Priya Patil">
+                        </div>
+                        <span class="doctor-specialty-badge">Gynecology</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Priya Patil</h3>
+                        <p class="doctor-specialty">MS Obstetrics & Gynecology</p>
+                        <p class="doctor-qualifications">MBBS, MS (OB-GYN), DNB<br>High-Risk Pregnancy Specialist</p>
+                        <div class="doctor-experience">
+                            <i class="fas fa-award"></i>
+                            <span>12+ Years Experience</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="#" class="doctor-btn doctor-btn-primary open-booking-modal">
+                                <i class="fas fa-calendar-check"></i> Book Appointment
+                            </a>
+                            <a href="tel:02048562555" class="doctor-btn doctor-btn-secondary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Suresh Kulkarni -->
+                <div class="doctor-card scroll-fade-up" data-department="orthopedics">
+                    <div class="doctor-image">
+                        <div class="doctor-avatar">
+                            <img src="images/doctors/dr-suresh-kulkarni.png" alt="Dr. Suresh Kulkarni">
+                        </div>
+                        <span class="doctor-specialty-badge">Orthopedics</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Suresh Kulkarni</h3>
+                        <p class="doctor-specialty">MS Orthopedics</p>
+                        <p class="doctor-qualifications">MBBS, MS (Ortho), Fellowship<br>Joint Replacement Specialist
+                        </p>
+                        <div class="doctor-experience">
+                            <i class="fas fa-award"></i>
+                            <span>18+ Years Experience</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="#" class="doctor-btn doctor-btn-primary open-booking-modal">
+                                <i class="fas fa-calendar-check"></i> Book Appointment
+                            </a>
+                            <a href="tel:02048562555" class="doctor-btn doctor-btn-secondary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Anil Joshi -->
+                <div class="doctor-card scroll-fade-up" data-department="ent">
+                    <div class="doctor-image">
+                        <div class="doctor-avatar">
+                            <img src="images/doctors/dr-anil-joshi.png" alt="Dr. Anil Joshi">
+                        </div>
+                        <span class="doctor-specialty-badge">ENT</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Anil Joshi</h3>
+                        <p class="doctor-specialty">MS ENT</p>
+                        <p class="doctor-qualifications">MBBS, MS (ENT), DNB<br>Endoscopic Sinus Surgery Expert</p>
+                        <div class="doctor-experience">
+                            <i class="fas fa-award"></i>
+                            <span>10+ Years Experience</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="#" class="doctor-btn doctor-btn-primary open-booking-modal">
+                                <i class="fas fa-calendar-check"></i> Book Appointment
+                            </a>
+                            <a href="tel:02048562555" class="doctor-btn doctor-btn-secondary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dr. Sangeeta More -->
+                <div class="doctor-card scroll-fade-up" data-department="surgery">
+                    <div class="doctor-image">
+                        <div class="doctor-avatar">
+                            <img src="images/doctors/dr-sangeeta-more.png" alt="Dr. Sangeeta More">
+                        </div>
+                        <span class="doctor-specialty-badge">Surgery</span>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sangeeta More</h3>
+                        <p class="doctor-specialty">MS General Surgery</p>
+                        <p class="doctor-qualifications">MBBS, MS (Surgery)<br>Laparoscopic & GI Surgeon</p>
+                        <div class="doctor-experience">
+                            <i class="fas fa-award"></i>
+                            <span>14+ Years Experience</span>
+                        </div>
+                        <div class="doctor-actions">
+                            <a href="#" class="doctor-btn doctor-btn-primary open-booking-modal">
+                                <i class="fas fa-calendar-check"></i> Book Appointment
+                            </a>
+                            <a href="tel:02048562555" class="doctor-btn doctor-btn-secondary">
+                                <i class="fas fa-phone"></i> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="doctors-cta">
+        <div class="container">
+            <h2 class="scroll-fade-up">Need Expert Medical Advice?</h2>
+            <p class="scroll-fade-up">Our specialists are ready to help you with personalized care</p>
+            <div class="cta-btns scroll-fade-up">
+                <a href="appointment.html" class="btn btn-lg" style="background: white; color: #0F5132;">
+                    <i class="fas fa-calendar-check"></i> Book Appointment
+                </a>
+                <a href="tel:02048562555" class="btn btn-lg"
+                    style="background: transparent; border: 2px solid white; color: white;">
+                    <i class="fas fa-phone"></i> Call: 02048562555
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM
+                        </div>
+                        <span class="footer-logo-text">MDM Dawadi Hospital</span>
+                    </div>
+                    <p class="footer-about">Providing quality healthcare services to the Dombivli community for over 15
+                        years.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">ICU & Critical Care</a></li>
+                        <li><a href="#">Cancer Care Centre</a></li>
+                        <li><a href="#">Maternity Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dawadi Gaon Rd, Dombivli East</span></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:02048562555">02048562555</a></li>
+                        <li><i class="fas fa-clock"></i><span>24/7 Emergency</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MDM Dawadi Hospital Pvt. Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Options Modal -->
+    <div id="bookingModal" class="booking-modal">
+        <div class="booking-modal-content">
+            <span class="booking-modal-close">&times;</span>
+            <h2>Choose Appointment Type</h2>
+            <p>Select how you'd like to book your appointment</p>
+
+            <div class="booking-options">
+                <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20a%20hospital%20visit%20at%20MDM%20Dawadi%20Hospital"
+                    target="_blank" class="booking-option">
+                    <div class="booking-option-icon hospital-visit">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <h3>Hospital Visit</h3>
+                    <p>Book an in-person consultation</p>
+                    <span class="booking-badge available">Available</span>
+                </a>
+
+                <div class="booking-option disabled" id="videoConsultOption">
+                    <div class="booking-option-icon video-consult">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Consult</h3>
+                    <p>Online consultation from home</p>
+                    <span class="booking-badge unavailable">No Slots Available</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Booking Modal */
+        .booking-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .booking-modal-content {
+            background: #FFFFFF;
+            margin: 8% auto;
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 600px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .booking-modal-close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .booking-modal-close:hover {
+            background: #f5f5f5;
+            color: #000;
+        }
+
+        .booking-modal-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+
+        .booking-modal-content>p {
+            color: var(--gray-500);
+            margin-bottom: 30px;
+        }
+
+        .booking-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .booking-option {
+            padding: 30px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .booking-option:not(.disabled):hover {
+            border-color: var(--green-secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(25, 135, 84, 0.2);
+        }
+
+        .booking-option.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .booking-option-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .booking-option-icon.hospital-visit {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+        }
+
+        .booking-option-icon.video-consult {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            color: #FFFFFF;
+        }
+
+        .booking-option h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .booking-option p {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .booking-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .booking-badge.available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .booking-badge.unavailable {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 768px) {
+            .booking-options {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-modal-content {
+                margin: 15% 20px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+
+    <!-- Floating Buttons -->
+    <div class="floating-socials">
+        <a href="https://wa.me/918188866779" class="floating-btn floating-whatsapp" target="_blank"><i
+                class="fab fa-whatsapp"></i></a>
+        <a href="#" class="floating-btn floating-instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="tel:02048562555" class="floating-btn floating-call"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Doctor Filter Functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const doctorCards = document.querySelectorAll('.doctor-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    // Update active button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    // Filter doctors
+                    doctorCards.forEach(card => {
+                        const department = card.getAttribute('data-department');
+                        if (filter === 'all' || department === filter) {
+                            card.style.display = 'block';
+                            card.style.animation = 'fadeInUp 0.5s ease forwards';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Booking Modal Functionality
+        const bookingModal = document.getElementById('bookingModal');
+        const bookingBtns = document.querySelectorAll('.open-booking-modal');
+        const closeModal = document.querySelector('.booking-modal-close');
+
+        // Open modal when clicking any Book Appointment button
+        bookingBtns.forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                bookingModal.style.display = 'block';
+            });
+        });
+
+        // Close modal when clicking X
+        closeModal.addEventListener('click', function () {
+            bookingModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function (e) {
+            if (e.target === bookingModal) {
+                bookingModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

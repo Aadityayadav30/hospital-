@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Book an appointment at MDM Dawadi Hospital. Schedule your visit with our expert doctors for various medical departments.">
+    <title>Book Appointment | MDM Dawadi Hospital Pvt. Ltd.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --green-primary: #0F5132;
+            --green-secondary: #198754;
+            --green-light: #20c997;
+            --green-bg: #e8f5e9;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: 40px 40px;
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .breadcrumb a:hover {
+            color: #FFFFFF;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .breadcrumb-current {
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        /* Appointment Section */
+        .appointment-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #FFFFFF, var(--green-bg));
+        }
+
+        .appointment-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* Appointment Form */
+        .appointment-form-container {
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-header {
+            margin-bottom: 35px;
+        }
+
+        .form-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: var(--gray-500);
+            font-size: 1rem;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            right: 50px;
+            height: 3px;
+            background: var(--green-bg);
+            z-index: 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            background: var(--green-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--gray-500);
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active .step-number,
+        .progress-step.completed .step-number {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+        }
+
+        .progress-step.completed .step-number i {
+            display: block;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .progress-step.active .step-label {
+            color: var(--green-primary);
+        }
+
+        /* Form Styling */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 10px;
+        }
+
+        .form-group label span {
+            color: #dc3545;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--green-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--gray-800);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            background: #FFFFFF;
+            border-color: var(--green-secondary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Department Cards */
+        .department-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dept-option {
+            position: relative;
+        }
+
+        .dept-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .dept-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 25px 15px;
+            background: var(--green-bg);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .dept-option input:checked+label {
+            background: #FFFFFF;
+            border-color: var(--green-secondary);
+            box-shadow: 0 8px 25px rgba(25, 135, 84, 0.2);
+        }
+
+        .dept-option label:hover {
+            transform: translateY(-3px);
+        }
+
+        .dept-option label i {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #FFFFFF;
+        }
+
+        .dept-option label span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        /* Time Slots */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 12px;
+        }
+
+        .time-slot {
+            position: relative;
+        }
+
+        .time-slot input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .time-slot label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 10px;
+            background: var(--green-bg);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .time-slot input:checked+label {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+            border-color: var(--green-primary);
+        }
+
+        .time-slot label:hover {
+            border-color: var(--green-secondary);
+        }
+
+        /* Submit Button */
+        .form-submit-btn {
+            width: 100%;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .form-submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(15, 81, 50, 0.3);
+        }
+
+        /* Sidebar */
+        .appointment-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .sidebar-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-card h4 i {
+            color: var(--green-secondary);
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-item i {
+            width: 35px;
+            height: 35px;
+            background: var(--green-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-primary);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .info-item div {
+            flex: 1;
+        }
+
+        .info-item h5 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 3px;
+        }
+
+        .info-item p {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Emergency Card */
+        .emergency-card {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+        }
+
+        .emergency-card h4 {
+            color: #FFFFFF;
+        }
+
+        .emergency-card h4 i {
+            color: #FFFFFF;
+        }
+
+        .emergency-phone {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .emergency-phone i {
+            font-size: 2rem;
+        }
+
+        .emergency-phone div span {
+            display: block;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .emergency-phone div strong {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .emergency-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            background: #FFFFFF;
+            color: var(--green-primary);
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .success-icon i {
+            font-size: 3rem;
+            color: #FFFFFF;
+        }
+
+        .success-message h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: var(--gray-600);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .appointment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .progress-steps::before {
+                display: none;
+            }
+
+            .appointment-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM</div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">MDM Dawadi Hospital</span>
+                    <span class="nav-logo-tagline">Multi-Specialty Healthcare</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <div class="nav-cta">
+                    <a href="tel:02048562555" class="nav-emergency"><i class="fas fa-ambulance"></i> Emergency 24/7</a>
+                    <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20MDM%20Dawadi%20Hospital"
+                        target="_blank" class="nav-btn"
+                        style="background: linear-gradient(135deg, #0F5132, #198754); display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-whatsapp"></i> Quick Booking</a>
+                </div>
+            </ul>
+            <div class="nav-toggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="scroll-fade-up">Book Appointment</h1>
+            <p class="scroll-fade-up">Schedule your visit with our expert doctors</p>
+            <div class="breadcrumb scroll-fade-up">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="breadcrumb-current">Book Appointment</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-grid">
+                <!-- Appointment Form -->
+                <div class="appointment-form-container scroll-fade-left">
+                    <div class="form-header">
+                        <h2>Schedule Your Visit</h2>
+                        <p>Fill in the details below to book your appointment</p>
+                    </div>
+
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="progress-step active">
+                            <div class="step-number">1</div>
+                            <span class="step-label">Department</span>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-number">2</div>
+                            <span class="step-label">Personal Info</span>
+                        </div>
+                        <div class="progress-step">
+                            <div class="step-number">3</div>
+                            <span class="step-label">Date & Time</span>
+                        </div>
+                    </div>
+
+                    <form id="appointmentForm" data-validate>
+                        <!-- Department Selection -->
+                        <div class="form-group">
+                            <label>Select Department <span>*</span></label>
+                            <div class="department-selection">
+                                <div class="dept-option">
+                                    <input type="radio" name="department" id="dept-surgery" value="surgery" required>
+                                    <label for="dept-surgery">
+                                        <i class="fas fa-user-md"></i>
+                                        <span>Surgery</span>
+                                    </label>
+                                </div>
+                                <div class="dept-option">
+                                    <input type="radio" name="department" id="dept-cardio" value="cardiology">
+                                    <label for="dept-cardio">
+                                        <i class="fas fa-heartbeat"></i>
+                                        <span>Cardiology</span>
+                                    </label>
+                                </div>
+                                <div class="dept-option">
+                                    <input type="radio" name="department" id="dept-ortho" value="orthopedics">
+                                    <label for="dept-ortho">
+                                        <i class="fas fa-bone"></i>
+                                        <span>Orthopedics</span>
+                                    </label>
+                                </div>
+                                <div class="dept-option">
+                                    <input type="radio" name="department" id="dept-gynec" value="gynecology">
+                                    <label for="dept-gynec">
+                                        <i class="fas fa-baby"></i>
+                                        <span>Gynecology</span>
+                                    </label>
+                                </div>
+                                <div class="dept-option">
+                                    <input type="radio" name="department" id="dept-ent" value="ent">
+                                    <label for="dept-ent">
+                                        <i class="fas fa-ear-listen"></i>
+                                        <span>ENT</span>
+                                    </label>
+                                </div>
+                                <div class="dept-option">
+                                    <input type="radio" name="department" id="dept-cancer" value="cancer">
+                                    <label for="dept-cancer">
+                                        <i class="fas fa-ribbon"></i>
+                                        <span>Cancer Care</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name <span>*</span></label>
+                                <input type="text" name="name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number <span>*</span></label>
+                                <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" name="email" placeholder="Enter your email address">
+                            </div>
+                            <div class="form-group">
+                                <label>Age <span>*</span></label>
+                                <input type="number" name="age" placeholder="Enter your age" min="1" max="120" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gender <span>*</span></label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Date and Time -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Preferred Date <span>*</span></label>
+                                <input type="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Select Doctor</label>
+                                <select name="doctor">
+                                    <option value="">Any Available Doctor</option>
+                                    <option value="dr-dawadi">Dr. Mahesh Dawadi</option>
+                                    <option value="dr-sharma">Dr. Ramesh Sharma</option>
+                                    <option value="dr-patil">Dr. Priya Patil</option>
+                                    <option value="dr-kulkarni">Dr. Suresh Kulkarni</option>
+                                    <option value="dr-joshi">Dr. Anil Joshi</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Time Slot <span>*</span></label>
+                            <div class="time-slots">
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-9" value="09:00" required>
+                                    <label for="time-9">9:00 AM</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-10" value="10:00">
+                                    <label for="time-10">10:00 AM</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-11" value="11:00">
+                                    <label for="time-11">11:00 AM</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-12" value="12:00">
+                                    <label for="time-12">12:00 PM</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-14" value="14:00">
+                                    <label for="time-14">2:00 PM</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-15" value="15:00">
+                                    <label for="time-15">3:00 PM</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-16" value="16:00">
+                                    <label for="time-16">4:00 PM</label>
+                                </div>
+                                <div class="time-slot">
+                                    <input type="radio" name="time" id="time-17" value="17:00">
+                                    <label for="time-17">5:00 PM</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Brief Description of Your Concern</label>
+                            <textarea name="concern"
+                                placeholder="Please describe your symptoms or reason for visit..."></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit-btn">
+                            <i class="fas fa-calendar-check"></i> Confirm Appointment
+                        </button>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3>Appointment Booked!</h3>
+                        <p>Thank you for booking your appointment with MDM Dawadi Hospital. We have received your
+                            request and will confirm your appointment shortly via phone call or SMS.</p>
+                        <a href="index.html" class="btn btn-primary"
+                            style="background: linear-gradient(135deg, #0F5132, #198754);">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="appointment-sidebar scroll-fade-right">
+                    <!-- Emergency Card -->
+                    <div class="sidebar-card emergency-card">
+                        <h4><i class="fas fa-ambulance"></i> Emergency?</h4>
+                        <div class="emergency-phone">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <span>Call Now</span>
+                                <strong>02048562555</strong>
+                            </div>
+                        </div>
+                        <a href="tel:02048562555" class="emergency-btn">
+                            <i class="fas fa-phone"></i> Call Emergency Line
+                        </a>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="sidebar-card">
+                        <h4><i class="fas fa-info-circle"></i> Booking Information</h4>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h5>OPD Timing</h5>
+                                    <p>Monday to Saturday<br>9:00 AM - 8:00 PM</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <h5>Book in Advance</h5>
+                                    <p>Book at least 1 day in advance for confirmed slots</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-file-medical"></i>
+                                <div>
+                                    <h5>Bring Documents</h5>
+                                    <p>Carry previous medical records and ID proof</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-rupee-sign"></i>
+                                <div>
+                                    <h5>Consultation Fee</h5>
+                                    <p>Cash & Card payments accepted</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Card -->
+                    <div class="sidebar-card">
+                        <h4><i class="fab fa-whatsapp"></i> Quick Booking</h4>
+                        <p style="color: var(--gray-600); margin-bottom: 15px;">Book your appointment instantly via
+                            WhatsApp</p>
+                        <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment"
+                            target="_blank" class="emergency-btn" style="background: #25D366; color: white;">
+                            <i class="fab fa-whatsapp"></i> Book via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM
+                        </div>
+                        <span class="footer-logo-text">MDM Dawadi Hospital</span>
+                    </div>
+                    <p class="footer-about">Providing quality healthcare services to the Dombivli community for over 15
+                        years.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">ICU & Critical Care</a></li>
+                        <li><a href="#">Cancer Care Centre</a></li>
+                        <li><a href="#">Maternity Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dawadi Gaon Rd, Dombivli East</span></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:02048562555">02048562555</a></li>
+                        <li><i class="fas fa-clock"></i><span>24/7 Emergency</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MDM Dawadi Hospital Pvt. Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-socials">
+        <a href="https://wa.me/918188866779" class="floating-btn floating-whatsapp" target="_blank"><i
+                class="fab fa-whatsapp"></i></a>
+        <a href="#" class="floating-btn floating-instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="tel:02048562555" class="floating-btn floating-call"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('appointmentForm');
+            const successMessage = document.getElementById('successMessage');
+
+            // Set minimum date to today
+            const dateInput = document.querySelector('input[name="date"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+
+            // Form submission
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Simple validation
+                const name = form.querySelector('input[name="name"]').value;
+                const phone = form.querySelector('input[name="phone"]').value;
+                const department = form.querySelector('input[name="department"]:checked');
+                const time = form.querySelector('input[name="time"]:checked');
+                const date = form.querySelector('input[name="date"]').value;
+
+                if (!name || !phone || !department || !time || !date) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+
+                // Show success message
+                form.style.display = 'none';
+                document.querySelector('.form-header').style.display = 'none';
+                document.querySelector('.progress-steps').style.display = 'none';
+                successMessage.classList.add('show');
+
+                // Scroll to top of form container
+                document.querySelector('.appointment-form-container').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Department selection visual feedback
+            const deptOptions = document.querySelectorAll('.dept-option input');
+            deptOptions.forEach(option => {
+                option.addEventListener('change', function () {
+                    // Update progress steps
+                    document.querySelectorAll('.progress-step')[0].classList.add('completed');
+                    document.querySelectorAll('.progress-step')[1].classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

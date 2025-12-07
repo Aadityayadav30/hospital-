@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore the various medical departments at MDM Dawadi Hospital - ICU, Cancer Care, Surgery, Orthopedics, Gynecology, and more.">
+    <title>Departments | MDM Dawadi Hospital Pvt. Ltd.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --green-primary: #0F5132;
+            --green-secondary: #198754;
+            --green-light: #20c997;
+            --green-bg: #e8f5e9;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .breadcrumb a:hover {
+            color: #FFFFFF;
+        }
+
+        .breadcrumb span {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .breadcrumb-current {
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+
+        .departments-section {
+            padding: 80px 0;
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .dept-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px rgba(15, 81, 50, 0.2);
+        }
+
+        .dept-card-header {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dept-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(15, 81, 50, 0.5) 0%, rgba(15, 81, 50, 0.75) 100%);
+        }
+
+        .dept-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: absolute;
+            bottom: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s ease;
+            z-index: 10;
+        }
+
+        .dept-card:hover .dept-icon {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        .dept-icon i {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dept-card-body {
+            padding: 60px 30px 30px;
+        }
+
+        .dept-card-body h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .dept-card-body p {
+            color: var(--gray-600);
+            line-height: 1.7;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .dept-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .dept-feature {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--green-bg);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--green-primary);
+            font-weight: 500;
+        }
+
+        .dept-feature i {
+            font-size: 0.7rem;
+        }
+
+        .dept-card-footer {
+            display: flex;
+            justify-content: center;
+            padding: 0 30px 30px;
+        }
+
+        .dept-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: #FFFFFF;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .dept-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(15, 81, 50, 0.3);
+        }
+
+        /* Department Modal */
+        .dept-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .dept-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dept-modal-content {
+            background: #FFFFFF;
+            border-radius: 24px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.8) translateY(-30px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dept-modal.active .dept-modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .dept-modal-header {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .dept-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            color: #FFFFFF;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dept-modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .dept-modal-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .dept-modal-icon i {
+            font-size: 2.5rem;
+            color: #FFFFFF;
+        }
+
+        .dept-modal-header h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .dept-modal-body {
+            padding: 40px;
+        }
+
+        .dept-modal-body h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 15px;
+        }
+
+        .dept-modal-body p {
+            color: var(--gray-600);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .dept-services-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .dept-services-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: var(--green-bg);
+            border-radius: 10px;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        .dept-services-list li i {
+            color: var(--green-primary);
+        }
+
+        .dept-modal-cta {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .dept-modal-cta .btn {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        @media (max-width: 768px) {
+            .departments-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dept-services-list {
+                grid-template-columns: 1fr;
+            }
+
+            .dept-modal-cta {
+                flex-direction: column;
+            }
+
+            .dept-modal-cta .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM</div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">MDM Dawadi Hospital</span>
+                    <span class="nav-logo-tagline">Multi-Specialty Healthcare</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="departments.html" class="nav-link active">Departments</a></li>
+                <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <div class="nav-cta">
+                    <a href="tel:02048562555" class="nav-emergency"><i class="fas fa-ambulance"></i> Emergency 24/7</a>
+                    <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20MDM%20Dawadi%20Hospital"
+                        target="_blank" class="nav-btn"
+                        style="background: linear-gradient(135deg, #0F5132, #198754); display: inline-flex; align-items: center; gap: 8px;">
+                        <i class="fab fa-whatsapp"></i> Quick Booking</a>
+                </div>
+            </ul>
+            <div class="nav-toggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Departments</h1>
+            <p>Specialized care across multiple medical disciplines</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="breadcrumb-current">Departments</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Grid -->
+    <section class="departments-section">
+        <div class="container">
+            <div class="departments-grid stagger-children">
+
+                <!-- ICU & Critical Care -->
+                <div class="dept-card scroll-fade-up" data-dept="icu">
+                    <div class="dept-card-header" style="background-image: url('images/departments/icu.png');">
+                        <div class="dept-icon"><i class="fas fa-procedures"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>ICU & Critical Care</h3>
+                        <p>State-of-the-art intensive care unit with 24/7 monitoring, ventilator support, and expert
+                            critical care specialists.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> 24/7 Monitoring</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Ventilator Support</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Expert Team</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+                <!-- Cancer Care -->
+                <div class="dept-card scroll-fade-up" data-dept="cancer">
+                    <div class="dept-card-header" style="background-image: url('images/departments/cancer-care.png');">
+                        <div class="dept-icon"><i class="fas fa-ribbon"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>Cancer Care Centre</h3>
+                        <p>Comprehensive cancer treatment including diagnosis, chemotherapy, surgery, and supportive
+                            care by oncology experts.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> Chemotherapy</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Oncology Surgery</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Palliative Care</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+                <!-- General Surgery -->
+                <div class="dept-card scroll-fade-up" data-dept="surgery">
+                    <div class="dept-card-header" style="background-image: url('images/departments/surgery.png');">
+                        <div class="dept-icon"><i class="fas fa-user-md"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>General & Plastic Surgery</h3>
+                        <p>Advanced surgical procedures with modern operation theatres, laparoscopic surgery, and
+                            cosmetic procedures.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> Laparoscopy</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Cosmetic Surgery</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Trauma Surgery</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+                <!-- Gynecology & Maternity -->
+                <div class="dept-card scroll-fade-up" data-dept="gynec">
+                    <div class="dept-card-header" style="background-image: url('images/departments/gynecology.png');">
+                        <div class="dept-icon"><i class="fas fa-baby"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>Gynecology & Obstetrics</h3>
+                        <p>Complete maternal care from pregnancy to delivery with dedicated maternity ward and NICU
+                            facilities.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> Prenatal Care</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Normal & C-Section</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> NICU</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+                <!-- Orthopedics -->
+                <div class="dept-card scroll-fade-up" data-dept="ortho">
+                    <div class="dept-card-header" style="background-image: url('images/departments/orthopedics.png');">
+                        <div class="dept-icon"><i class="fas fa-bone"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>Orthopedics & Spine</h3>
+                        <p>Joint replacement, spine surgery, trauma care, and sports medicine with advanced orthopedic
+                            solutions.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> Joint Replacement</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Spine Surgery</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Sports Medicine</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+                <!-- ENT -->
+                <div class="dept-card scroll-fade-up" data-dept="ent">
+                    <div class="dept-card-header" style="background-image: url('images/departments/ent.png');">
+                        <div class="dept-icon"><i class="fas fa-ear-listen"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>ENT & Ophthalmology</h3>
+                        <p>Ear, nose, throat treatments and comprehensive eye care including cataract surgery and vision
+                            correction.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> Hearing Tests</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Cataract Surgery</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Sinus Treatment</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+                <!-- Cardiology -->
+                <div class="dept-card scroll-fade-up" data-dept="cardio">
+                    <div class="dept-card-header" style="background-image: url('images/departments/cardiology.png');">
+                        <div class="dept-icon"><i class="fas fa-heartbeat"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>Cardiology</h3>
+                        <p>Complete heart care with ECG, Echo, stress tests, and consultation with experienced
+                            cardiologists.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> ECG & Echo</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Stress Test</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Cardiac Rehab</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+                <!-- Diagnostics -->
+                <div class="dept-card scroll-fade-up" data-dept="diagnostics">
+                    <div class="dept-card-header" style="background-image: url('images/departments/diagnostics.png');">
+                        <div class="dept-icon"><i class="fas fa-x-ray"></i></div>
+                    </div>
+                    <div class="dept-card-body">
+                        <h3>Diagnostics & Laboratory</h3>
+                        <p>Complete diagnostic services including X-Ray, ECG, blood tests, pathology, and advanced
+                            imaging.</p>
+                        <div class="dept-features">
+                            <span class="dept-feature"><i class="fas fa-check"></i> X-Ray & Imaging</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Blood Tests</span>
+                            <span class="dept-feature"><i class="fas fa-check"></i> Pathology</span>
+                        </div>
+                    </div>
+                    <div class="dept-card-footer">
+                        <a href="appointment.html" class="dept-btn"><i class="fas fa-calendar-check"></i> Book
+                            Consultation</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section"
+        style="background: linear-gradient(135deg, #0F5132, #198754); text-align: center; color: white;">
+        <div class="container">
+            <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 15px;">
+                Need a Consultation?</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px;">Our specialists are available to help you
+                with any health concerns</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="appointment.html" class="btn btn-lg" style="background: white; color: #0F5132;"><i
+                        class="fas fa-calendar-check"></i> Book Appointment</a>
+                <a href="tel:02048562555" class="btn btn-lg"
+                    style="background: transparent; border: 2px solid white; color: white;"><i class="fas fa-phone"></i>
+                    Call: 02048562555</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM
+                        </div>
+                        <span class="footer-logo-text">MDM Dawadi Hospital</span>
+                    </div>
+                    <p class="footer-about">Providing quality healthcare services to the Dombivli community for over 15
+                        years.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">ICU & Critical Care</a></li>
+                        <li><a href="#">Cancer Care</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Dawadi Gaon Rd, Dombivli East</span></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:02048562555">02048562555</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MDM Dawadi Hospital Pvt. Ltd.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-socials">
+        <a href="https://wa.me/918188866779" class="floating-btn floating-whatsapp" target="_blank"><i
+                class="fab fa-whatsapp"></i></a>
+        <a href="tel:02048562555" class="floating-btn floating-call"><i class="fas fa-phone-alt"></i></a>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

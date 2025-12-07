@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="MDM Dawadi Hospital Pvt. Ltd. - Leading multi-specialty hospital in Dombivli East offering 24/7 emergency care, surgery, ICU, cancer care, and comprehensive medical services.">
+    <meta name="keywords"
+        content="hospital Dombivli, MDM Dawadi Hospital, emergency hospital, cancer care, ICU, surgery, multi-specialty hospital Maharashtra">
+    <meta name="author" content="MDM Dawadi Hospital Pvt. Ltd.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="MDM Dawadi Hospital Pvt. Ltd. - Multi-Specialty Hospital">
+    <meta property="og:description"
+        content="24/7 Emergency Care, Advanced Surgery, Cancer Care Centre in Dombivli East">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mdmdawadihospital.com">
+
+    <title>MDM Dawadi Hospital Pvt. Ltd. | Multi-Specialty Hospital in Dombivli</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/icons/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* ECG Loading Screen - Professional White & Green Theme */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0F5132 0%, #198754 50%, #20c997 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .ecg-container {
+            width: 300px;
+            height: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ecg-line {
+            stroke: #FFFFFF;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+        }
+
+        .ecg-path {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: ecgDraw 2s linear infinite;
+        }
+
+        @keyframes ecgDraw {
+            0% {
+                stroke-dashoffset: 600;
+            }
+
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .ecg-glow {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            animation: ecgGlow 2s linear infinite;
+        }
+
+        @keyframes ecgGlow {
+            0% {
+                left: -20px;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .heart-icon {
+            margin-top: 30px;
+            font-size: 50px;
+            color: #FFFFFF;
+            animation: heartPump 1s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+
+        @keyframes heartPump {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.2);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.15);
+            }
+
+            70% {
+                transform: scale(1);
+            }
+        }
+
+        .loading-hospital-name {
+            margin-top: 25px;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .loading-tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .loading-dots span {
+            width: 10px;
+            height: 10px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            animation: dotBounce 1.4s ease-in-out infinite;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotBounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0.6);
+                opacity: 0.5;
+            }
+
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0F5132 0%, #198754 50%, #20c997 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.03)"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            display: block;
+            background: linear-gradient(90deg, #b8f5d8, #98eecc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            color: #FFFFFF;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hero-badge i {
+            color: #b8f5d8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .hero-btn-primary {
+            background: #FFFFFF;
+            color: #0F5132;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-btn-emergency {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: #FFFFFF;
+            animation: emergencyPulse 2s infinite;
+        }
+
+        .hero-btn-call {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-btn-call:hover {
+            background: #FFFFFF;
+            color: #0F5132;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-doctor-illustration {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-family-img {
+            width: 100%;
+            max-width: 520px;
+            display: block;
+            border-radius: 20px;
+        }
+
+        .hero-family-overlay {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #FFFFFF;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .hero-family-overlay img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-stats {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 25px 50px;
+            border-radius: 20px;
+        }
+
+        .hero-stat {
+            text-align: center;
+            color: #FFFFFF;
+        }
+
+        .hero-stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                align-items: flex-start;
+                padding-top: 140px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-image {
+                margin-top: 40px;
+            }
+
+            .hero-stats {
+                position: relative;
+                margin-top: 30px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Enhanced Services Section */
+        .services-section {
+            background: linear-gradient(180deg, #FFFFFF 0%, #f8fdf9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0F5132, #198754, #20c997, #198754, #0F5132);
+            background-size: 200% 100%;
+            animation: gradientFlow 3s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .services-section .card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 40px rgba(15, 81, 50, 0.08);
+        }
+
+        .services-section .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(25, 135, 84, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .services-section .card:hover::before {
+            left: 100%;
+        }
+
+        .services-section .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--green-secondary);
+            box-shadow: 0 25px 60px rgba(15, 81, 50, 0.2);
+        }
+
+        .services-section .card-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #0F5132, #198754);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .services-section .card-icon::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0F5132, #20c997);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .services-section .card:hover .card-icon::before {
+            opacity: 0.3;
+            animation: iconPulse 1.5s ease infinite;
+        }
+
+        @keyframes iconPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 0.15;
+            }
+        }
+
+        .services-section .card-icon i {
+            font-size: 2.2rem;
+            color: #FFFFFF;
+            transition: transform 0.4s ease;
+        }
+
+        .services-section .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(15, 81, 50, 0.3);
+        }
+
+        .services-section .card:hover .card-icon i {
+            transform: scale(1.1);
+        }
+
+        .services-section .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .services-section .card:hover .card-title {
+            color: var(--green-primary);
+        }
+
+        .services-section .card-text {
+            color: var(--gray-600);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 968px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="loading">
+
+    <!-- Loading Screen with ECG Animation -->
+    <div class="loading-screen">
+        <div class="ecg-container">
+            <div class="ecg-glow"></div>
+            <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+                <path class="ecg-line ecg-path"
+                    d="M0,50 L30,50 L40,50 L50,50 L60,20 L70,80 L80,10 L90,90 L100,50 L110,50 L130,50 L150,50 L160,50 L170,20 L180,80 L190,10 L200,90 L210,50 L220,50 L240,50 L260,50 L270,50 L280,20 L290,80 L300,50">
+                </path>
+            </svg>
+        </div>
+        <div class="heart-icon">
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <div class="loading-hospital-name">MDM DAWADI HOSPITAL</div>
+        <div class="loading-tagline">Your Health, Our Priority</div>
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">MDM</div>
+                <div class="nav-logo-text">
+                    <span class="nav-logo-name">MDM Dawadi Hospital</span>
+                    <span class="nav-logo-tagline">Multi-Specialty Healthcare</span>
+                </div>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="departments.html" class="nav-link">Departments</a></li>
+                <li><a href="doctors.html" class="nav-link">Doctors</a></li>
+                <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-cta-wrapper">
+                    <div class="nav-cta">
+                        <a href="tel:02048562555" class="nav-emergency">
+                            <i class="fas fa-ambulance"></i>
+                            Emergency 24/7
+                        </a>
+                        <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20MDM%20Dawadi%20Hospital"
+                            target="_blank" class="nav-btn"
+                            style="display: inline-flex; align-items: center; gap: 8px;">
+                            <i class="fab fa-whatsapp"></i> Quick Booking
+                        </a>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text scroll-fade-up">
+                    <h1>MDM Dawadi Hospital <span>Pvt. Ltd.</span></h1>
+                    <p>Advanced Healthcare You Can Trust</p>
+
+                    <div class="hero-badges">
+                        <div class="hero-badge">
+                            <i class="fas fa-clock"></i>
+                            Open 24/7
+                        </div>
+                        <div class="hero-badge">
+                            <i class="fas fa-user-md"></i>
+                            Expert Doctors
+                        </div>
+                        <div class="hero-badge">
+                            <i class="fas fa-hospital"></i>
+                            Modern Facilities
+                        </div>
+                    </div>
+
+                    <div class="hero-btns">
+                        <a href="https://wa.me/918188866779?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20MDM%20Dawadi%20Hospital"
+                            target="_blank" class="hero-btn hero-btn-primary"
+                            style="background: #25D366; color: white;">
+                            <i class="fab fa-whatsapp"></i>
+                            Book Appointment
+                        </a>
+                        <a href="tel:02048562555" class="hero-btn hero-btn-emergency">
+                            <i class="fas fa-phone-alt"></i>
+                            Emergency: 24/7
+                        </a>
+                        <a href="tel:02048562555" class="hero-btn hero-btn-call">
+                            <i class="fas fa-phone"></i>
+                            02048562555 / 08188866779
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image scroll-fade-right">
+                    <div class="hero-image-container">
+                        <img src="images/happy-family.png" alt="Happy Family at MDM Dawadi Hospital"
+                            class="hero-family-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave Animation -->
+        <div class="wave-animation">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,60 C300,120 600,0 900,60 C1050,90 1150,30 1200,60 L1200,120 L0,120 Z" fill="#FFFFFF" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services-section" id="services">
+        <div class="container">
+            <h2 class="section-title scroll-fade-up">Our <span class="highlight">Services</span></h2>
+            <p class="section-subtitle scroll-fade-up">Comprehensive medical care with cutting-edge technology and
+                experienced professionals</p>
+
+            <div class="services-grid stagger-children">
+                <div class="card card-hover-lift scroll-fade-up">
+                    <div class="card-icon">
+                        <i class="fas fa-procedures"></i>
+                    </div>
+                    <h3 class="card-title">ICU & Critical Care</h3>
+                    <p class="card-text">State-of-the-art intensive care unit with 24/7 monitoring and ventilator
+                        support for critical patients.</p>
+                </div>
+                <div class="card card-hover-lift scroll-fade-up">
+                    <div class="card-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="card-title">Cancer Care Centre</h3>
+                    <p class="card-text">Comprehensive cancer treatment including chemotherapy, surgery, and supportive
+                        care by oncology experts.</p>
+                </div>
+                <div class="card card-hover-lift scroll-fade-up">
+                    <div class="card-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 class="card-title">General Surgery</h3>
+                    <p class="card-text">Advanced surgical procedures with modern operation theatres and experienced
+                        surgical teams.</p>
+                </div>
+                <div class="card card-hover-lift scroll-fade-up">
+                    <div class="card-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3 class="card-title">Maternity & Gynecology</h3>
+                    <p class="card-text">Complete maternal care from pregnancy to delivery with dedicated maternity ward
+                        and NICU.</p>
+                </div>
+                <div class="card card-hover-lift scroll-fade-up">
+                    <div class="card-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3 class="card-title">Orthopedics</h3>
+                    <p class="card-text">Joint replacement, spine surgery, and trauma care with advanced orthopedic
+                        solutions.</p>
+                </div>
+                <div class="card card-hover-lift scroll-fade-up">
+                    <div class="card-icon">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h3 class="card-title">Diagnostics & Lab</h3>
+                    <p class="card-text">Complete diagnostic services including X-Ray, ECG, Blood tests, and advanced
+                        imaging.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section why-choose-section" style="background: linear-gradient(135deg, #f8fffe 0%, #e8f5e9 100%);">
+        <div class="container">
+            <div class="why-choose-grid">
+                <div class="why-choose-content scroll-fade-left">
+                    <h2 class="section-title" style="text-align: left;">Why Choose <span class="highlight">MDM Dawadi
+                            Hospital?</span></h2>
+                    <p style="color: var(--gray-600); margin-bottom: 30px; line-height: 1.8;">For over a decade, we have
+                        been serving the Dombivli community with dedication, compassion, and excellence in healthcare.
+                        Our commitment to patient care and advanced medical technology makes us the trusted choice for
+                        families.</p>
+
+                    <div class="why-choose-features">
+                        <div class="why-feature">
+                            <div class="why-feature-icon"
+                                style="background: linear-gradient(135deg, #0F5132, #198754); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-award" style="color: white; font-size: 1.2rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 5px;">
+                                    Experienced Specialists</h4>
+                                <p style="color: var(--gray-500); font-size: 0.9rem;">Team of highly qualified doctors
+                                    with years of experience</p>
+                            </div>
+                        </div>
+                        <div class="why-feature">
+                            <div class="why-feature-icon"
+                                style="background: linear-gradient(135deg, #0F5132, #198754); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-clock" style="color: white; font-size: 1.2rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 5px;">
+                                    24/7 Emergency Care</h4>
+                                <p style="color: var(--gray-500); font-size: 0.9rem;">Round-the-clock emergency services
+                                    with ambulance support</p>
+                            </div>
+                        </div>
+                        <div class="why-feature">
+                            <div class="why-feature-icon"
+                                style="background: linear-gradient(135deg, #0F5132, #198754); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-hospital" style="color: white; font-size: 1.2rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 5px;">
+                                    Modern Infrastructure</h4>
+                                <p style="color: var(--gray-500); font-size: 0.9rem;">State-of-the-art facilities with
+                                    latest medical equipment</p>
+                            </div>
+                        </div>
+                        <div class="why-feature">
+                            <div class="why-feature-icon"
+                                style="background: linear-gradient(135deg, #0F5132, #198754); width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-hand-holding-heart" style="color: white; font-size: 1.2rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-family: 'Poppins', sans-serif; font-weight: 600; margin-bottom: 5px;">
+                                    Compassionate Care</h4>
+                                <p style="color: var(--gray-500); font-size: 0.9rem;">Patient-first approach with
+                                    personalized treatment plans</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter Section -->
+    <section class="section stats-section"
+        style="background: linear-gradient(135deg, #0F5132 0%, #198754 100%); color: white;">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="counter-box scroll-scale">
+                    <div class="counter-icon" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-calendar-alt" style="color: white;"></i>
+                    </div>
+                    <div class="counter-number" style="color: white;" data-target="10" data-suffix="+">0</div>
+                    <div class="counter-label" style="color: rgba(255,255,255,0.9);">Years of Service</div>
+                </div>
+                <div class="counter-box scroll-scale">
+                    <div class="counter-icon" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-users" style="color: white;"></i>
+                    </div>
+                    <div class="counter-number" style="color: white;" data-target="5000" data-suffix="+">0</div>
+                    <div class="counter-label" style="color: rgba(255,255,255,0.9);">Patients Treated</div>
+                </div>
+                <div class="counter-box scroll-scale">
+                    <div class="counter-icon" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-user-md" style="color: white;"></i>
+                    </div>
+                    <div class="counter-number" style="color: white;" data-target="8" data-suffix="+">0</div>
+                    <div class="counter-label" style="color: rgba(255,255,255,0.9);">Specialist Doctors</div>
+                </div>
+                <div class="counter-box scroll-scale">
+                    <div class="counter-icon" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-bed" style="color: white;"></i>
+                    </div>
+                    <div class="counter-number" style="color: white;" data-target="100" data-suffix="+">0</div>
+                    <div class="counter-label" style="color: rgba(255,255,255,0.9);">Hospital Beds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section" style="background: var(--gray-50); text-align: center;">
+        <div class="container">
+            <h2 class="section-title scroll-fade-up">Ready to Experience <span class="highlight">Quality
+                    Healthcare?</span></h2>
+            <p class="section-subtitle scroll-fade-up">Book your appointment today and let our experts take care of your
+                health</p>
+            <div class="cta-btns scroll-fade-up"
+                style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="appointment.html" class="btn btn-primary btn-lg"
+                    style="background: linear-gradient(135deg, #0F5132, #198754);">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Appointment
+                </a>
+                <a href="tel:02048562555" class="btn btn-secondary btn-lg"
+                    style="border-color: #0F5132; color: #0F5132;">
+                    <i class="fas fa-phone"></i>
+                    Call: 02048562555
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon" style="background: linear-gradient(135deg, #0F5132, #198754);">MDM
+                        </div>
+                        <span class="footer-logo-text">MDM Dawadi Hospital</span>
+                    </div>
+                    <p class="footer-about">Providing quality healthcare services to the Dombivli community for over 15
+                        years. Your trusted partner in health and wellness.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Emergency Care</a></li>
+                        <li><a href="#">ICU & Critical Care</a></li>
+                        <li><a href="#">Cancer Care Centre</a></li>
+                        <li><a href="#">Maternity Services</a></li>
+                        <li><a href="#">Diagnostics & Lab</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact-col">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Dawadi Gaon Rd, Sonar Pada,<br>Dombivli East, Maharashtra 421203</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:02048562555">02048562555</a> / <a href="tel:08188866779">08188866779</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@mdmdawadihospital.com">info@mdmdawadihospital.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>24/7 Emergency Services</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MDM Dawadi Hospital Pvt. Ltd. All Rights Reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Social Buttons -->
+    <div class="floating-socials">
+        <a href="https://wa.me/918188866779" class="floating-btn floating-whatsapp" data-tooltip="Chat on WhatsApp"
+            target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="#" class="floating-btn floating-instagram" data-tooltip="Follow on Instagram" target="_blank"
+            rel="noopener">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="floating-btn floating-linkedin" data-tooltip="Connect on LinkedIn" target="_blank"
+            rel="noopener">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="tel:02048562555" class="floating-btn floating-call" data-tooltip="Call Now">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Generate particles for hero
+        const particlesContainer = document.getElementById('particles');
+        if (particlesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+    </script>
+
+    <style>
+        /* Additional Inline Styles for Home Page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-choose-features {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .why-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        @media (max-width: 968px) {
+            .why-choose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Notification Styles */
+        .notification-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notification {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            min-width: 300px;
+        }
+
+        .notification-success {
+            border-left: 4px solid #00C851;
+        }
+
+        .notification-error {
+            border-left: 4px solid #FF4444;
+        }
+
+        .notification-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--gray-400);
+        }
+
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</body>
+
+</html>
